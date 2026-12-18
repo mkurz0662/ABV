@@ -20,12 +20,12 @@ public class Process
     string ftMgrFile = string.Empty;
     string processLogFile = string.Empty;
     public readonly Frame frame;
- 
-    public Process(string outputpath, string preprocessLogFile, bool MakeContainer)
+    public Ppconfig ppconfig;
+    public Process(string outputpath, string preprocessLogFile,  Ppconfig configdata)
     {
         OUTPUTPATH = outputpath;
-        makeContainer = MakeContainer;
         processLogFile = preprocessLogFile;
+        ppconfig = configdata;
         ftMgrFile = Path.Combine(Environment.CurrentDirectory,"ftmgr" + timestamp + ".xml");
         tkutils = new TkUtils(Path.Combine(Environment.CurrentDirectory ,"profile"), Path.Combine(Environment.CurrentDirectory , "toolkit_" + timestamp), ftMgrFile);
         frame = tkutils.GetFrame();
@@ -43,32 +43,33 @@ public class Process
       
         var countries = new CountryUtil();
         var inAttr = new InputDocumentAttributes(frame);
-        inAttr.SetType("PDF");
+        inAttr.SetType(ppconfig.Toolkitconfig.Infiletype);
 
         var outAttr = new OutputDocumentAttributes(frame);
         outAttr.SetSelfContained(true);
-        outAttr.SetType("AFP");
+        outAttr.SetType(ppconfig.Toolkitconfig.Outfiletype);
         outAttr.SetSeparateOverlays(false);
         outAttr.SetBinaryCopyMode(OutputDocumentAttributes.BinaryCopyMode.Never);
-        
- 
+
+        var sdiData = ppconfig.Sdidata;
        
         var tempDic = new Dictionary<string, string>();   
         SpooldataInterface jsonWhitePool = new SpooldataInterface()
         {
-            filetype = "AFP",
-            spooltype = "ESTAMPING",
-            doctype = "A4",
-            docclass = "PZU",
-            prodtype = "TEST",
-            mandant = "ABV",
-            provider = "DPAG",
-            iscutsheet = false,
-            usecostunit = false,
-            enveloping = true,
-            estamping = true,
-            closeenvelope = true,
-            targetPrinter = "OC"
+            filetype = sdiData.Filetype,
+            spooltype = sdiData.Spooltype,
+            doctype = sdiData.Doctype,
+            docclass = sdiData.Docclass,
+            prodtype = sdiData.Prodtype,
+            mandant = sdiData.Mandant,
+            provider = sdiData.Provider,
+            iscutsheet = sdiData.Iscutsheet,
+            usecostunit = sdiData.Usecostunit,
+            enveloping = sdiData.Enveloping,
+            estamping = sdiData.Estamping,
+            closeenvelope = sdiData.Closeenvelope,
+            targetPrinter = sdiData.TargetPrinter
+            
         };
         var fileUuid = Guid.NewGuid().ToString();
         var outFilename =  strMandant + "_" + fileUuid + AfpExtension;
@@ -77,7 +78,6 @@ public class Process
         var intGlobalPageCounterOutput = 0;
 
 
-        jsonWhitePool.prodtype = "PROD";
         jsonWhitePool.mailpieces = [];
         var mailpiece = new SpooldataMailpiece();
         var document = new SpooldataDocument();
@@ -227,7 +227,7 @@ public class Process
         {
             ++pageNbr;
 
-            if (makeContainer)
+            if (ppconfig.Toolkitconfig.MakeContainer)
             {
                 var objPage = tkutils.MakeContainer(outPage, pageNbr);
                 outFile.Write(objPage);

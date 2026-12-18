@@ -20,8 +20,7 @@ public class VorVerarbeitung
     public string COSMOSID { get; set; } = string.Empty;
     public string SERVER_RESTURL { get; set; } = string.Empty;
     public string SYSTEMTYPE { get; set; } = string.Empty;
-
-
+    public Ppconfig Ppconfig;
 
     public VorVerarbeitung(string strCosmosIDarg, string strREST_URLarg, string strPathDataInputarg,
         string strCMDVerarbeitung, string strCMDCustom, string strCMDDuplex, string strCMDColor)
@@ -105,6 +104,8 @@ public class VorVerarbeitung
 
         try
         {
+            var ppConfig = LoadPpConfig.loadconfig(Path.Combine(Environment.CurrentDirectory,"preprocconfig.json"));
+            
             DPUtils.REST_POST(RESTPostStateTypes.Update, "Unzip data " + COSMOSID, "");
             var zipList = DPUtils.GetAllInputFiles(INPUTPATH, "*.zip");
             if (zipList.Count > 0)
@@ -127,7 +128,7 @@ public class VorVerarbeitung
             try
             {
 
-            Process process = new Process(OUTPUTPATH, strLogfile,makeContainer);
+            Process process = new Process(OUTPUTPATH, strLogfile,ppConfig);
             process.ProcessData(listAllInputFiles, strMandant);
             process.EndProcess();
             }

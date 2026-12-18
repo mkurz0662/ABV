@@ -1,0 +1,38 @@
+{
+  "globaldata" : {
+  },
+  "sdidata" : {
+    "filetype" : "AFP",
+    "spooltype" : "ESTAMPING",
+    "doctype" : "A4",
+    "docclass" : "Briefe",
+    "prodtype" : "PROD",
+    "mandant" : "ABV",
+    "provider" : "DPAG",
+    "iscutsheet" : false,
+    "usecostunit" : false,
+    "enveloping" : true,
+    "estamping" : true,
+    "closeenvelope" : true,
+    "targetPrinter" : "OC"
+  },
+  "toolkitconfig" : {
+    "makeContainer" : true,
+    "infiletype" : "PDF",
+    "outfiletype" : "AFP",
+    "captureadress" : true,
+    "adrxpos" : "24mm",
+    "adrypos" : "57mm",
+    "adrwidth" : "80mm",
+    "adrheight" : "35mm",
+    "senderlines" : 0,
+    "shiftadr" : true,
+    "foldposition" : "B",
+    "capturetext" : true,
+    "txtxpos" : "0mm",
+    "txtypos" : "0mm",
+    "txtwidth" : "55mm",
+    "txtheight" : "10mm"
+  }
+
+}
