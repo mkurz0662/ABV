@@ -142,20 +142,21 @@ public class Process
                             city = adressData.CITY,
                             isocode = countries.CountryToIso2( metaData.COUNTRY!),
                             custdocid = Path.GetFileNameWithoutExtension(infile),
-                            dokumentId = metaData.DOCID!,
+                            bundleid = metaData.DOCID!, //Guid.NewGuid().ToString()
+                            dokumentId = metaData.DOCID! + "_"+Guid.NewGuid(),
                             zip = metaData.ZIP!,
                             country = metaData.COUNTRY,
                             digitalcopy = false,
                             poolfilename =  outFilename,
                             infilename = Path.GetFileName(infile),
                             custfilename = Path.GetFileName(infile),
-                            bundleid = metaData.DOCID! //Guid.NewGuid().ToString()
                             
                         };
-                        if (!tempDic.ContainsKey(mailpiece.dokumentId)) {
-                            tempDic.Add(mailpiece.dokumentId,Guid.NewGuid().ToString());
+                        if (!tempDic.ContainsKey(metaData.DOCID)) {
+                            tempDic.Add(metaData.DOCID,Guid.NewGuid().ToString());
                         }
-                        mailpiece.bundleid = tempDic[mailpiece.dokumentId];
+    
+                        mailpiece.bundleid = tempDic[metaData.DOCID];
                         document = new SpooldataDocument()
                         {
                             docclass = "ABV",

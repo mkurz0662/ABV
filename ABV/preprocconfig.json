@@ -14,10 +14,10 @@
     "enveloping" : true,
     "estamping" : true,
     "closeenvelope" : true,
-    "targetPrinter" : "OC"
+    "targetprinter" : "OC"
   },
   "toolkitconfig" : {
-    "makeContainer" : true,
+    "makecontainer" : true,
     "infiletype" : "PDF",
     "outfiletype" : "AFP",
     "captureadress" : true,
